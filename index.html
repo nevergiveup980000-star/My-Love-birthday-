@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever | Vijju</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&family=Lora:ital@1&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <style>
+        :root {
+            --primary: #FF4F81;
+            --secondary: #FF7EB3;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --text-main: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #2d0b16 0%, #000000 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            width: 20px; height: 20px; background: var(--primary);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; box-shadow: 0 0 15px var(--primary);
+            transition: transform 0.1s ease;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 800px; background: var(--glass);
+            backdrop-filter: blur(15px); border: 1px solid var(--glass-border);
+            border-radius: 50px; padding: 12px 25px; z-index: 900;
+            display: flex; justify-content: space-around;
+        }
+
+        nav a {
+            color: white; text-decoration: none; font-size: 0.8rem;
+            font-weight: 600; text-transform: uppercase; padding: 8px 15px;
+            border-radius: 20px; transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--secondary); background: rgba(255,255,255,0.1); }
+
+        /* --- Sections --- */
+        section {
+            min-height: 100vh; padding: 120px 20px;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; text-align: center;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif; font-size: 3.5rem;
+            margin-bottom: 2rem; background: linear-gradient(to bottom, #fff, var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); padding: 3rem;
+            border-radius: 30px; box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            max-width: 800px; width: 100%;
+        }
+
+        /* --- Polaroid Gallery --- */
+        .gallery-container {
+            display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; perspective: 1000px;
+        }
+
+        .polaroid {
+            background: white; padding: 15px 15px 45px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.5s;
+            transform: rotate(-2deg); width: 250px;
+        }
+
+        .polaroid:nth-child(even) { transform: rotate(3deg); }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1) translateY(-15px);
+            z-index: 10; box-shadow: 0 20px 40px rgba(255, 79, 129, 0.4);
+        }
+
+        .polaroid img { width: 100%; height: 230px; object-fit: cover; border: 1px solid #eee; }
+        .polaroid p { color: #333; margin-top: 15px; font-family: 'Lora'; font-style: italic; }
+
+        /* --- Rest of Styles --- */
+        .ttt-grid { display: grid; grid-template-columns: repeat(3, 90px); gap: 12px; margin: 20px 0; }
+        .cell { width: 90px; height: 90px; background: var(--glass); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: 2rem; border-radius: 12px; }
+        
+        .btn-premium {
+            margin-top: 25px; padding: 15px 35px; border-radius: 50px;
+            border: none; background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.3s;
+        }
+
+        #bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .time-block { background: var(--glass); padding: 20px; border-radius: 15px; min-width: 90px; margin: 10px; border: 1px solid var(--glass-border); }
+        .time-block span { font-size: 2.2rem; display: block; color: var(--secondary); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <canvas id="bg-hearts"></canvas>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#letter">Letter</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#game">Game</a>
+        <a href="#surprise">Surprise</a>
+        <a href="#memories">Memories</a>
+        <a href="#countdown">Countdown</a>
+    </nav>
+
+    <main>
+        <section id="home">
+            <h1 style="font-family: 'Playfair Display'; font-size: 5.5rem; background: linear-gradient(to right, #fff, var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Oye maa</h1>
+            <p style="font-size: 1.6rem; font-family: 'Lora'; font-style: italic; margin-top: 10px;">It's just sample maa</p>
+            <a href="#letter" class="btn-premium">Read My Heart</a>
+        </section>
+
+        <section id="letter">
+            <h2>Advance Happy Birthday!</h2>
+            <div class="glass-card">
+                <div id="typewriter-letter" style="font-family: 'Lora'; font-size: 1.5rem; line-height: 1.8; font-style: italic;"></div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Our Beautiful Memories</h2>
+            <div class="gallery-container">
+                <div class="polaroid">
+                    <img src="https://raw.githubusercontent.com/Titan-Files/Host/main/1000064134.jpg" alt="Vijju 1">
+                    <p>My Princess ✨</p>
+                </div>
+                <div class="polaroid">
+                    <img src="https://raw.githubusercontent.com/Titan-Files/Host/main/1000064133.jpg" alt="Vijju 2">
+                    <p>That Smile... ❤️</p>
+                </div>
+                <div class="polaroid">
+                    <img src="https://raw.githubusercontent.com/Titan-Files/Host/main/1000064135.jpg" alt="Vijju 3">
+                    <p>Those Eyes 🫠</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="game">
+            <h2>Tic-Tac-Love</h2>
+            <div class="ttt-grid" id="board">
+                <div class="cell" onclick="makeMove(0)"></div><div class="cell" onclick="makeMove(1)"></div><div class="cell" onclick="makeMove(2)"></div>
+                <div class="cell" onclick="makeMove(3)"></div><div class="cell" onclick="makeMove(4)"></div><div class="cell" onclick="makeMove(5)"></div>
+                <div class="cell" onclick="makeMove(6)"></div><div class="cell" onclick="makeMove(7)"></div><div class="cell" onclick="makeMove(8)"></div>
+            </div>
+            <p id="game-status" style="font-size: 1.2rem; color: var(--secondary); font-weight: 600;">You: ❤️ | Me: 🤍</p>
+            <button class="btn-premium" onclick="resetGame()" style="padding: 8px 18px; font-size: 0.8rem;">Reset</button>
+        </section>
+
+        <section id="surprise">
+            <h2>50-Click Surprise</h2>
+            <div id="click-counter" style="font-size: 2.5rem; color: var(--primary); font-weight: 700;">0</div>
+            <div id="heart-btn" onclick="handleSurpriseClick()" style="font-size: 6rem; cursor: pointer;">❤️</div>
+            <div id="surprise-msg" style="display:none; margin-top: 30px;" class="glass-card">
+                <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;">I love you vijju ❤️✨🫠</h3>
+                <p style="font-family: 'Lora'; font-size: 1.2rem; line-height: 1.6;">
+                    Always waiting for you ... I'm always Ready to accept you in any situation maa... 🫠🤍🌙... <br><br>
+                    Definitely one day ba ardham chesukuntav ley raa...🩷✨
+                </p>
+            </div>
+        </section>
+
+        <section id="memories">
+            <h2>Our Timeline</h2>
+            <div class="glass-card">
+                <p style="font-size: 1.3rem; font-family: 'Lora'; font-style: italic; line-height: 1.8;">
+                    "Ni 7th class lo hi tho start chesav.. now entha varaku vasthundhi ani minimum expect chesi undavu"
+                </p>
+            </div>
+        </section>
+
+        <section id="countdown">
+            <h2>Countdown to Feb 22</h2>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap;">
+                <div class="time-block"><span id="days">00</span>Days</div>
+                <div class="time-block"><span id="hours">00</span>Hours</div>
+                <div class="time-block"><span id="mins">00</span>Mins</div>
+                <div class="time-block"><span id="secs">00</span>Secs</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hearts BG
+        const canvas = document.getElementById('bg-hearts');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        class Heart {
+            constructor() { this.reset(); }
+            reset() { this.x = Math.random() * canvas.width; this.y = canvas.height + 50; this.size = Math.random() * 8 + 5; this.speed = Math.random() * 1 + 1; this.opacity = Math.random() * 0.3; }
+            update() { this.y -= this.speed; if(this.y < -50) this.reset(); }
+            draw() { ctx.fillStyle = `rgba(255, 79, 129, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+        }
+        for(let i=0; i<40; i++) hearts.push(new Heart());
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); hearts.forEach(h=>{h.update(); h.draw();}); requestAnimationFrame(animate); }
+        animate();
+
+        // Typewriter
+        const letterText = "Advance happy birthday Vijju ❤️... Nv korukunnavi Anni nijam avvali ani korukunttu ... By your pichi titan ❤️‍🩹🫶🏻";
+        let textIdx = 0; let typing = false;
+        function type() {
+            if (textIdx < letterText.length) {
+                document.getElementById("typewriter-letter").innerHTML += letterText.charAt(textIdx);
+                textIdx++; setTimeout(type, 70);
+            }
+        }
+
+        // Game
+        let board = ["","","","","","","","",""]; let active = true;
+        function makeMove(i) {
+            if(board[i] === "" && active) {
+                board[i] = "❤️"; document.getElementsByClassName('cell')[i].innerText = "❤️";
+                if(!check()) setTimeout(comp, 500);
+            }
+        }
+        function comp() {
+            let empty = board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+            if(empty.length > 0 && active) {
+                let m = empty[Math.floor(Math.random()*empty.length)];
+                board[m] = "🤍"; document.getElementsByClassName('cell')[m].innerText = "🤍";
+                check();
+            }
+        }
+        function check() {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            for(let p of wins) {
+                if(board[p[0]] && board[p[0]] === board[p[1]] && board[p[0]] === board[p[2]]) {
+                    active = false;
+                    document.getElementById('game-status').innerText = board[p[0]] === "❤️" ? "maa.. you won my heart raaa... I love you ❤️" : "oye ... Excellent ga kavalani odipoyav ... But still I love you raa...";
+                    if(board[p[0]] === "❤️") confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                    return true;
+                }
+            }
+            return false;
+        }
+        function resetGame() { board = ["","","","","","","","",""]; active = true; document.getElementById('game-status').innerText = "You: ❤️ | Me: 🤍"; Array.from(document.getElementsByClassName('cell')).forEach(c => c.innerText = ""); }
+
+        // Surprise
+        let clicks = 0;
+        function handleSurpriseClick() {
+            clicks++; document.getElementById('click-counter').innerText = clicks;
+            if(clicks === 50) {
+                document.getElementById('surprise-msg').style.display = 'block';
+                confetti({ particleCount: 150, spread: 80 });
+            }
+        }
+
+        // Countdown
+        const target = new Date("Feb 22, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime(); const d = target - now;
+            document.getElementById('days').innerText = Math.floor(d / 86400000);
+            document.getElementById('hours').innerText = Math.floor((d % 86400000) / 3600000);
+            document.getElementById('mins').innerText = Math.floor((d % 3600000) / 60000);
+            document.getElementById('secs').innerText = Math.floor((d % 60000) / 1000);
+        }, 1000);
+
+        ScrollReveal().reveal('section', { delay: 200, distance: '40px', duration: 1000, afterReveal: (el) => { if(el.id === 'letter' && !typing) { typing = true; type(); } } });
+    </script>
+</body>
+  </html>
+              
